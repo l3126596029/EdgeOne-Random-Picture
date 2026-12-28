@@ -82,7 +82,7 @@ pnpm dev
 | `GET /api/random?type=mobile` | 随机竖屏图片 | `302` 重定向 |
 | `GET /api/random?category=miku` | 只在指定分类（`public/images/` 一级目录）里随机，多个用逗号分隔 | `302` 重定向 |
 | `GET /api/random?category=miku,fj&type=pc` | 分类与横竖屏可叠加 | `302` 重定向 |
-| `GET /api/random?k=letter` | 按 `k` 稳定取图：同一个 `k` 总是同一张，不同 `k` 大概率不同 | `302` 重定向 |
+| `GET /api/random?k=letter` | 按 `k` 稳定取图：同一个 `k` 总是同一张，不同 `k` 大概率不同；响应带 `Cache-Control: public, max-age=86400, s-maxage=86400`，可被浏览器/边缘缓存 | `302` 重定向 |
 | `GET /api/random?redirect=false` | JSON 格式返回 | `{"url","width","height","size"}` |
 | `GET /gallery` | 图库页面 | HTML |
 

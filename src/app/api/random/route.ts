@@ -119,11 +119,15 @@ export async function GET(request: NextRequest) {
     }
 
     // 重定向模式
+    // 带 k 时结果是确定的，允许浏览器/边缘缓存，减少函数调用；不带 k 每次随机，禁止缓存
+    const cacheControl = key
+      ? 'public, max-age=86400, s-maxage=86400'
+      : 'no-cache, no-store, must-revalidate';
     return new Response(null, {
       status: 302,
       headers: {
         'Location': imageUrl,
-        'Cache-Control': 'no-cache, no-store, must-revalidate',
+        'Cache-Control': cacheControl,
         'Vary': 'User-Agent',
       },
     });
